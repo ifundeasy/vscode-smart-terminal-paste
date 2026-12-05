@@ -11,7 +11,7 @@ import zipfile
 from xml.sax.saxutils import escape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FILES = ["package.json", "extension.js", "README.md", "CHANGELOG.md", "LICENSE"]
+FILES = ["package.json", "extension.js", "paste-key.js", "README.md", "CHANGELOG.md", "LICENSE"]
 
 pkg = json.loads((ROOT / "package.json").read_text())
 name, version, publisher = pkg["name"], pkg["version"], pkg["publisher"]

@@ -3,10 +3,13 @@
 // Runs on the UI side (extensionKind "ui"), so it reads the clipboard of the machine
 // the VS Code window is on, also in Remote-SSH / container windows.
 //
-//   clipboard has text   -> normal terminal paste (bracketed paste, same as Ctrl+Shift+V)
-//   clipboard has no text -> send a literal Ctrl+V (0x16) to the terminal, so a program
-//                            that binds Ctrl+V to image paste (e.g. Claude Code) handles it
+// Bound to Ctrl+V on Linux and Windows, Cmd+V on macOS:
+//   clipboard has text    -> normal terminal paste (bracketed paste)
+//   clipboard has no text -> send the program's image-paste key (Ctrl+V, or Alt+V for a
+//                            local window on Windows; see paste-key.js), so a program
+//                            that binds it to image paste (e.g. Claude Code) handles it
 const vscode = require('vscode');
+const { imagePasteSequence } = require('./paste-key');
 
 const COMMAND = 'smartTerminalPaste.paste';
 
@@ -14,9 +17,14 @@ async function paste() {
   const text = await vscode.env.clipboard.readText();
   if (text && text.length > 0) {
     await vscode.commands.executeCommand('workbench.action.terminal.paste');
-  } else {
-    await vscode.commands.executeCommand('workbench.action.terminal.sendSequence', { text: '\u0016' });
+    return;
   }
+  const sequence = imagePasteSequence({
+    platform: process.platform,
+    remoteName: vscode.env.remoteName,
+    override: vscode.workspace.getConfiguration('smartTerminalPaste').get('imagePasteKey', 'auto'),
+  });
+  await vscode.commands.executeCommand('workbench.action.terminal.sendSequence', { text: sequence });
 }
 
 // A keybinding only reaches an extension command while the terminal has focus if that

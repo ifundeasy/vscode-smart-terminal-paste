@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0
+
+Adds **macOS and Windows** support to the extension (untested on real machines so far); Linux behaves as before.
+
+- The paste key is Ctrl+V on Linux and Windows and **Cmd+V on macOS**. The keybinding no longer requires `isLinux`.
+- With no text in the clipboard, the extension sends the program's image-paste key, chosen by where the program runs: Ctrl+V on Linux and macOS and in remote windows, and **Alt+V in a local window on Windows**. That matches Claude Code's image-paste keys.
+- New setting `smartTerminalPaste.imagePasteKey` (`auto` | `ctrl+v` | `alt+v`) forces one key.
+- Unit tests for the key choice: `node --test`.
+- macOS and Windows are covered by unit tests only, not yet by tests on real machines.
+- The clipboard bridge is unchanged and still needs Linux on both ends.
+
 ## 0.2.0
 
 Security hardening of the bridge. **The setup changed**: re-run `bridge/install.sh` with `--setup-client`, or run `install-client.sh` on your machine.

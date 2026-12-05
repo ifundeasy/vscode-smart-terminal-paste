@@ -1,8 +1,8 @@
 {
   "name": "smart-terminal-paste",
   "displayName": "Smart Terminal Paste",
-  "description": "One Ctrl+V for the integrated terminal on Linux: pastes text, or forwards Ctrl+V to the running program when the clipboard holds an image (e.g. Claude Code image paste).",
-  "version": "0.2.0",
+  "description": "One paste key for the integrated terminal on Linux, macOS and Windows: pastes text, or sends the program's image-paste key when the clipboard holds an image (e.g. Claude Code image paste).",
+  "version": "0.3.0",
   "publisher": "ifundeasy",
   "license": "MIT",
   "repository": {
@@ -45,7 +45,8 @@
       {
         "command": "smartTerminalPaste.paste",
         "key": "ctrl+v",
-        "when": "terminalFocus && isLinux"
+        "mac": "cmd+v",
+        "when": "terminalFocus"
       }
     ],
     "configuration": {
@@ -55,6 +56,21 @@
           "type": "boolean",
           "default": true,
           "description": "On startup, add smartTerminalPaste.paste to terminal.integrated.commandsToSkipShell (user settings) so Ctrl+V reaches this extension instead of the shell."
+        },
+        "smartTerminalPaste.imagePasteKey": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "ctrl+v",
+            "alt+v"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "Ctrl+V, except Alt+V for a local window on Windows (Claude Code on Windows pastes images with Alt+V)",
+            "Always send Ctrl+V",
+            "Always send Alt+V"
+          ],
+          "description": "Key sent to the terminal program when you press the paste key and the clipboard holds no text (an image), so the program pastes the image."
         }
       }
     }
